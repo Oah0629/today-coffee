@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>今日珈琲</title>
+<meta name="claude:search" content="今日珈琲 is a 3D café game in Traditional Chinese. The player holds buttons to pull espresso, steam milk, pour layers, drop ice and boba, shake the cup, and draws latte art by finger. It has a recipe-discovery mode, a book of drinks and of silly failures, and a shop mode with customers, money and upgrades. Retro blue-tiled coffee shop look. Coffee shop simulator, barista cooking game, 咖啡廳遊戲.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Huninn&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="app" data-view="home">
+  <div id="stage"><canvas id="gl" aria-label="吧台上的杯子"></canvas></div>
+
+  <main id="home">
+    <h1>今日珈琲</h1>
+    <p class="sub">豆子不限量，手指就是奶缸</p>
+    <button class="big" id="goExplore"><i data-m="bean"></i><span><b>配方探索</b><small>倒、蒸、甩，找回失傳的飲品</small></span></button>
+    <button class="big alt" id="goShop"><i data-m="jug"></i><span><b>開店營業</b><small id="shopSub"></small></span></button>
+    <div class="pair">
+      <button id="goBook">飲品單<small id="cntR"></small></button>
+      <button id="goWeird">歪樓單<small id="cntW"></small></button>
+      <button id="goMine">私房配方<small id="cntM"></small></button>
+    </div>
+    <p class="foot"><button id="goHelp">玩法說明</button><button id="tipHome"></button><button id="musHome"></button><button id="sndHome"></button></p>
+  </main>
+
+  <section id="play">
+    <div id="shotFx" aria-hidden="true"></div>
+    <header>
+      <div id="ticket"><div id="guest"></div><div class="tx"><small id="tkNo"></small><b id="tkName"></b><div id="pat"><i></i></div></div></div>
+      <nav><button id="bBook" aria-label="飲品單"></button><button id="bSnd" aria-label="全部聲音"></button><button id="bHome" aria-label="回主畫面"></button></nav>
+      <div id="need"></div>
+    </header>
+    <div id="dial" aria-hidden="true"><svg viewBox="0 0 100 100"></svg><b id="dialT"></b></div>
+    <button id="bTip"></button>
+    <div id="side"><button id="bStir">攪拌</button><button id="bToss">甩杯</button><button id="bArt">拉花</button></div>
+    <button id="tip"><i data-m="bean"></i><span></span></button>
+    <div id="streak" hidden></div>
+    <div id="pop" role="status"></div>
+    <div id="tray">
+      <div id="tabs" role="tablist"></div>
+      <div id="items"></div>
+      <div id="acts"><button id="bClear">倒掉</button><button id="bSteam">按住蒸氣</button><button id="bServe">出杯</button></div>
+    </div>
+    <div id="artbar">
+      <p id="artMsg"></p>
+      <div><button id="tPour" class="on">倒奶泡</button><button id="tPin">拉花針</button><button id="tRedo">重來</button><button id="tDone">完成</button></div>
+    </div>
+  </section>
+
+  <section id="result">
+    <div class="card">
+      <div class="row"><div id="grade"></div><div><small id="rTag"></small><h2 id="rName"></h2><div id="rScore"></div></div></div>
+      <p id="rDesc"></p><div id="rBars"></div><p id="rWhy"></p>
+      <div class="cups"><span>換杯子</span><span id="cups"></span></div>
+      <div class="btns"><button id="rAgain"></button><button id="rSave">收進私房</button><button id="rBack">主畫面</button></div>
+    </div>
+  </section>
+  <dialog id="dlg"><div class="dh"><h2></h2><button id="dx" aria-label="關閉">✕</button></div><div class="db"></div></dialog>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js"></script><script src="icons.js"></script><script src="scene.js"></script><script src="game.js"></script>
+</body></html>
