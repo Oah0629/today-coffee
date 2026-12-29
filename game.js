@@ -36,7 +36,7 @@ const snd = (() => { let ac, nz, loops = {}; const init = () => { if (ac) { if (
 
 // ---------- 手機震動 ----------
 // Android 用標準震動；iPhone 的瀏覽器沒有這個功能，改用系統開關元件的輕觸回饋（只有輕輕一下，舊版 iOS 沒有）
-const touch = matchMedia('(pointer:coarse)').matches, tick = (() => {
+const touch = matchMedia('(any-pointer:coarse)').matches || navigator.maxTouchPoints > 0 || 'ontouchstart' in window, tick = (() => {
   if (navigator.vibrate || !touch) return null; const l = document.createElement('label'), i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1;
   l.setAttribute('aria-hidden', 'true'); l.style.cssText = 'position:fixed;left:-99px;top:0;opacity:0;pointer-events:none'; l.append(i); document.body.append(l); return () => l.click() })();
 const buzz = p => { if (!save.buzz || !touch) return; try { navigator.vibrate ? navigator.vibrate(p) : tick && tick() } catch (e) { } };
@@ -245,7 +245,7 @@ let trayH = 0; function layout() { const e = $('play').classList.contains('art')
 function go(v) { after = null; freeze = 0; V.st.zoom = 0; $('shotFx').className = ''; $('shotFx').style.opacity = ''; $('play').classList.remove('shot'); view = v; app.dataset.view = v; V.st.mode = v; hold = null; setSteam(false); stirring = false; snd.stopAll(); V.st.pour = null; $('play').classList.remove('art'); V.setCup(v == 'result' ? cupKind : 'glass'); layout(); if (v == 'home') home() }
 function home() { S = fresh(); V.clearPieces(); V.st.T = 5; [['brown', 12], ['milk', 34], ['espresso', 20], ['whip', 14]].forEach(([k, v]) => { S.n[k] = v; S.L.push({ k, c: ING[k].color, v }) }); for (let i = 0; i < 27; i++) V.drop(ING.boba, 1); for (let i = 0; i < 4; i++) V.drop(ING.ice, 1); S.n.ice = 4; S.n.boba = 27; for (let i = 0; i < 40; i++) V.drop(ING.cocoap, 1); V.drop(ING.oslice, 1); redraw();
   $('cntR').textContent = `${Object.keys(save.r).length} / ${RECIPES.length}`; $('cntW').textContent = `${Object.keys(save.w).length} / ${WEIRD.length}`; $('cntM').textContent = `${save.mine.length} / 10`; $('shopSub').textContent = save.shop.day > 1 || save.shop.money ? `第 ${save.shop.day} 天，存款 ${save.shop.money} 元` : '接單、收錢、升級你的店'; sndUi() }
-function sndUi() { tipUi(); $('buzHome').hidden = !touch; $('buzHome').textContent = save.buzz ? '震動：開' : '震動：關'; $('bSnd').innerHTML = ico(save.mute ? 'off' : 'on'); $('sndHome').textContent = save.mute ? '開啟聲音' : '全部靜音'; $('musHome').textContent = save.music ? '關閉音樂' : '開啟音樂'; $('musHome').hidden = save.mute; bgm.pump() }
+function sndUi() { tipUi(); $('buzHome').hidden = false; $('buzHome').disabled = !touch; $('buzHome').textContent = !touch ? '震動：手機才有' : save.buzz ? '震動：開' : '震動：關'; $('bSnd').innerHTML = ico(save.mute ? 'off' : 'on'); $('sndHome').textContent = save.mute ? '開啟聲音' : '全部靜音'; $('musHome').textContent = save.music ? '關閉音樂' : '開啟音樂'; $('musHome').hidden = save.mute; bgm.pump() }
 function pickTarget() { const left = RECIPES.filter(r => !save.r[r.id]); return left.length ? left[Math.floor(rnd(Math.min(left.length, Object.keys(save.r).length ? 4 : 1)))] : RECIPES[Math.floor(rnd(RECIPES.length))] }
 function explore(r) { if (mode != 'explore') streak = 0; mode = 'explore'; target = r || pickTarget(); begin(); $('guest').innerHTML = ''; $('pat').hidden = true; ticket() }
 function begin() { go('play'); streakUi(); needKey = ''; autoTab = null; clearCup(); setTab(save.tip ? ING[Object.keys(target.need)[0]].tab : 0); needs(); layout() }

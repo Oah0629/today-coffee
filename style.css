@@ -120,3 +120,27 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0d3
 #pat{max-width:100%}#tkNo{white-space:nowrap}
 @media(max-width:640px){#ticket{padding:6px 10px;gap:8px}#guest{width:42px;height:42px}#ticket em{margin-left:0;display:inline-block;vertical-align:2px}#ticket b{font-size:20px}}
 @media(max-height:640px){#items .beans{gap:4px}#items .beans button{width:62px;gap:4px;font-size:14px}#items .beans small{display:none}#items .beans svg{width:18px;height:18px}}
+.foot button:disabled{text-decoration:none;opacity:.7;cursor:default}
+
+/* 視窗較矮時：食材排成一列，浮在杯子旁的東西縮小並錯開 */
+.shot #dial{--dw:clamp(120px,calc(100vh - var(--tray,300px) - 190px),220px);width:var(--dw)}
+.shot #dial b{bottom:10%;font-size:calc(var(--dw)*.123)}
+@media(max-width:640px){.shot #dial{--dw:clamp(110px,calc(100vh - var(--tray,300px) - 180px),150px)}}
+@media(min-width:860px){#streak{right:max(88px,calc(50% - 324px));bottom:calc(var(--tray,300px) + 14px)}}
+@media(max-height:760px) and (min-width:641px){
+ #items{height:92px;padding-top:6px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;justify-content:safe center;scrollbar-width:none}#items button{flex:none}
+ #items .beans{flex:none;margin-right:10px}#items .beans button{flex:none;width:112px}
+ .shot #dial{bottom:calc(var(--tray,300px) + 14px)}
+}
+@media(max-height:760px){#side{gap:6px}#side button{height:44px;min-height:44px}}
+@media(max-height:760px) and (max-width:859px){#streak{bottom:calc(var(--tray,300px) + 164px);padding:2px 8px 4px;font-size:13px}#streak b{display:inline;font-size:19px;margin-right:3px}}
+@media(max-height:640px) and (min-width:641px){#items .beans button{width:84px}#acts button{height:46px}}
+@media(max-height:560px) and (min-width:641px){
+ #home{gap:8px;width:min(470px,58vw)}h1{font-size:clamp(34px,11vh,56px)}.sub{display:none}.big{padding:5px 16px;flex:none}.big b{font-size:20px}.big i{width:44px;height:44px}.pair button{padding:3px 4px}.foot button{font-size:14px;padding-right:9px}
+ #play header{grid-template-columns:auto minmax(0,1fr) auto;align-items:start}#need{grid-column:2;grid-row:1}nav{grid-column:3}
+ #guest{width:40px;height:40px}#ticket{padding:4px 12px}
+ .shot #dial{--dw:clamp(110px,calc(100vh - var(--tray,300px) - 116px),200px)}
+ #dial,#bTip{width:88px}#bTip{left:max(108px,calc(50% - 304px));bottom:calc(var(--tray,300px) + 12px)}
+}
+@media(max-width:640px){#tip{max-width:calc(100% - 216px)}}
+@media(max-height:420px) and (min-width:641px){#side{grid-auto-flow:column}#streak{bottom:calc(var(--tray,300px) + 62px)}}
